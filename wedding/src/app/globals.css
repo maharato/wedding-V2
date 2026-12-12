@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: #F4EDE2;
+}
+
+body {
+  @apply font-body text-ink antialiased;
+  background: transparent;
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+.bg-fixed-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+.bg-fixed-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* "Settles" into place when the envelope parts (see data-splash below) */
+  transition: opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* While the envelope is closed the paper layer waits, then fades/settles in once the splash releases it */
+html[data-splash] .bg-fixed-layer img {
+  opacity: 0;
+  transform: scale(0.98);
+  transition: none;
+}
+
+:focus-visible { outline: 2px solid #9E8356; outline-offset: 3px; border-radius: 4px; }
+::selection { background: #CFC2AF; color: #3E352F; }
+
+/* ───────── Envelope ───────── */
+
+/* Mobile: full-bleed. Desktop: a centred 9:16 card, max 430px wide, never taller than the viewport. */
+.envelope-card { position: relative; width: 100%; height: 100%; }
+@media (min-width: 640px) {
+  .envelope-card {
+    height: auto;
+    width: min(430px, calc(100svh * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+}
+
+/* Invitation card inside the envelope: flat ivory paper (hairline gold keyline on desktop only) */
+.envelope-card-face { background-color: #F6F0E5; }
+@media (min-width: 640px) {
+  .envelope-card-face {
+    box-shadow: inset 0 0 0 1px rgba(158, 131, 86, 0.26);
+  }
+  .envelope-card-face::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(158, 131, 86, 0.18);
+  }
+}
+
+/* Stage 1: seal press (150ms) → lift, blur and dissolve (950ms) */
+@keyframes sealPress {
+  0%   { transform: scale(1);    opacity: 1; filter: blur(0); animation-timing-function: ease-in-out; }
+  13%  { transform: scale(0.95); opacity: 1; filter: blur(0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: scale(1.14); opacity: 0; filter: blur(4px); }
+}
+.animate-seal-press { animation: sealPress 1150ms both; }
+
+/* Warm radiance emitted from behind the seal */
+@keyframes sealGlow {
+  0%   { opacity: 0;    transform: translate(-50%, -50%) scale(0.6); }
+  30%  { opacity: 1;    transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0;    transform: translate(-50%, -50%) scale(1.7); }
+}
+.animate-seal-glow { animation: sealGlow 1150ms ease-out both; }
+
+/* Soft shadow the flap throws onto the pocket as it lifts, fading as it opens */
+@keyframes flapShadow {
+  0%   { filter: drop-shadow(0 0 0 rgba(62, 53, 47, 0)); }
+  14%  { filter: drop-shadow(0 14px 16px rgba(62, 53, 47, 0.34)); }
+  100% { filter: drop-shadow(0 30px 28px rgba(62, 53, 47, 0)); }
+}
+.animate-flap-shadow { animation: flapShadow 2500ms ease-out both; }
+
+/* Idle metallic light-sweep across the seal, once every 4s */
+@keyframes waxShimmer {
+  0%   { transform: translateX(-140%) rotate(25deg); opacity: 0; }
+  6%   { opacity: 0.9; }
+  28%  { opacity: 0.9; }
+  34%  { transform: translateX(140%) rotate(25deg); opacity: 0; }
+  100% { transform: translateX(140%) rotate(25deg); opacity: 0; }
+}
+.animate-wax-shimmer { animation: waxShimmer 4s ease-in-out infinite; }
+
+/* "Tap to open": 0.65 → 1 → 0.65 over 2.8s */
+@keyframes tapBreath {
+  0%, 100% { opacity: 0.65; }
+  50%      { opacity: 1; }
+}
+.animate-tap-breath { animation: tapBreath 2.8s ease-in-out infinite; }
+
+/* ───────── Ambient gold dust ───────── */
+.gold-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 2000ms ease-out;
+}
+.gold-dust[data-active="true"] { opacity: 1; }
+.gold-dust i {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 9999px;
+  background: #C5A872;
+  box-shadow: 0 0 6px 1px rgba(197, 168, 114, 0.5);
+  filter: blur(0.6px);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: dustRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes dustRise {
+  0%   { transform: translate3d(0, 0, 0);                              opacity: 0; }
+  10%  { opacity: var(--o); }
+  50%  { transform: translate3d(calc(var(--sway) * -0.6), -55vh, 0); }
+  88%  { opacity: var(--o); }
+  100% { transform: translate3d(var(--sway), -112vh, 0);               opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gold-dust { display: none; } }
+
+/* ───────── Music control equalizer ───────── */
+.eq { display: flex; height: 14px; align-items: flex-end; gap: 2px; }
+.eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: #5C4936;
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+  opacity: 0.7;
+  transition: transform 300ms ease-out, opacity 300ms ease-out;
+}
+.eq-on i { opacity: 1; animation: eqBar 1s ease-in-out infinite; }
+.eq-on i:nth-child(2) { animation-delay: -0.35s; animation-duration: 0.85s; }
+.eq-on i:nth-child(3) { animation-delay: -0.7s; animation-duration: 1.15s; }
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
