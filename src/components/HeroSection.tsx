@@ -22,7 +22,7 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
   const verseIn = stage(0.4, 1.1, 12);
   const namesIn = stage(0.75, 1.1, 12);
   const detailsIn = stage(1.1, 1.0, 0);
-  const scrollIn = stage(1.35, 1.0, 0);
+  const scrollIn = stage(1.1, 1.0, 0);
   const state = entered ? "show" : "hidden";
   const { couple, texts } = wedding;
 
@@ -74,13 +74,13 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
           e.preventDefault();
           document.getElementById("details")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
         }}
-        className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[#6E5F4F] transition-opacity duration-200 hover:opacity-75"
+        className="absolute inset-x-0 bottom-6 z-10 mx-auto flex w-fit flex-col items-center gap-2.5 text-[#5C4936] transition-opacity duration-200 hover:opacity-75"
         aria-label="Scroll down to wedding details"
       >
         <span dir="ltr" className="font-latin text-[11px] font-medium uppercase tracking-[0.28em]">
           Scroll down
         </span>
-        <span aria-hidden="true" className="h-10 w-px bg-gradient-to-b from-[#6E5F4F]/85 to-transparent" />
+        <span aria-hidden="true" className="h-10 w-px bg-gradient-to-b from-[#5C4936]/80 to-transparent" />
       </motion.a>
     </header>
   );
