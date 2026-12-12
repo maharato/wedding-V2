@@ -55,8 +55,6 @@ export const wedding = {
     successMessage: "يسعدنا مشاركتك فرحتنا",
     successMessageEn: "your RSVP has been received",
     notifyEmails: [
-      "nouranm029@gmail.com",
-      "a.fayyad1@hotmail.com",
       "ahmedomar552005@gmail.com",
     ],
   },

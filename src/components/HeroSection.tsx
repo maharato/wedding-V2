@@ -22,11 +22,12 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
   const verseIn = stage(0.4, 1.1, 12);
   const namesIn = stage(0.75, 1.1, 12);
   const detailsIn = stage(1.1, 1.0, 0);
+  const scrollIn = stage(1.35, 1.0, 0);
   const state = entered ? "show" : "hidden";
   const { couple, texts } = wedding;
 
   return (
-    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-14 pb-16 pt-28 text-center sm:pt-32">
+    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-14 pb-24 pt-28 text-center sm:pt-32">
       <div className="relative z-10 mx-auto flex max-w-sm flex-col items-center gap-3.5 sm:max-w-md">
         {/* Bismillah + Quranic verse */}
         <motion.div variants={verseIn} initial="hidden" animate={state} className="flex flex-col items-center gap-3.5">
@@ -62,6 +63,25 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
           </div>
         </motion.div>
       </div>
+
+      {/* Scroll down indicator */}
+      <motion.a
+        href="#details"
+        variants={scrollIn}
+        initial="hidden"
+        animate={state}
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("details")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        }}
+        className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[#6E5F4F] transition-opacity duration-200 hover:opacity-75"
+        aria-label="Scroll down to wedding details"
+      >
+        <span dir="ltr" className="font-latin text-[11px] font-medium uppercase tracking-[0.28em]">
+          Scroll down
+        </span>
+        <span aria-hidden="true" className="h-10 w-px bg-gradient-to-b from-[#6E5F4F]/85 to-transparent" />
+      </motion.a>
     </header>
   );
 }
