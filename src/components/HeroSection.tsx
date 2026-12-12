@@ -27,7 +27,7 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
   const { couple, texts } = wedding;
 
   return (
-    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-14 pb-24 pt-28 text-center sm:pt-32">
+    <header className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-14 pb-12 pt-28 text-center sm:pt-32">
       <div className="relative z-10 mx-auto flex max-w-sm flex-col items-center gap-3.5 sm:max-w-md">
         {/* Bismillah + Quranic verse */}
         <motion.div variants={verseIn} initial="hidden" animate={state} className="flex flex-col items-center gap-3.5">
@@ -62,26 +62,26 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
             <SaveTheDate />
           </div>
         </motion.div>
-      </div>
 
-      {/* Scroll down indicator */}
-      <motion.a
-        href="#details"
-        variants={scrollIn}
-        initial="hidden"
-        animate={state}
-        onClick={(e) => {
-          e.preventDefault();
-          document.getElementById("details")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-        }}
-        className="absolute inset-x-0 bottom-6 z-10 mx-auto flex w-fit flex-col items-center gap-2.5 text-[#5C4936] transition-opacity duration-200 hover:opacity-75"
-        aria-label="Scroll down to wedding details"
-      >
-        <span dir="ltr" className="font-latin text-[11px] font-medium uppercase tracking-[0.28em]">
-          Scroll down
-        </span>
-        <span aria-hidden="true" className="h-10 w-px bg-gradient-to-b from-[#5C4936]/80 to-transparent" />
-      </motion.a>
+        {/* Scroll down indicator */}
+        <motion.a
+          href="#details"
+          variants={scrollIn}
+          initial="hidden"
+          animate={state}
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("details")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          }}
+          className="mt-5 flex w-fit flex-col items-center gap-3 text-[#5C4936] transition-opacity duration-200 hover:opacity-75"
+          aria-label="Scroll down to wedding details"
+        >
+          <span dir="ltr" className="font-latin text-[13px] font-medium tracking-[0.28em] [font-variant-caps:small-caps]">
+            Scroll Down
+          </span>
+          <span aria-hidden="true" className="h-11 w-px bg-gradient-to-b from-[#5C4936]/80 via-[#5C4936]/40 to-transparent" />
+        </motion.a>
+      </div>
     </header>
   );
 }
