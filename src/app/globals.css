@@ -131,7 +131,7 @@ html[data-splash] .bg-fixed-layer img {
   left: -1px;
   width: 3px;
   height: 12px;
-  background: linear-gradient(to bottom, transparent, rgba(220, 195, 148, 0.95), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(255, 246, 224, 0.95), transparent);
   filter: blur(0.5px);
   animation: scrollDrop 2.2s ease-in-out infinite;
 }

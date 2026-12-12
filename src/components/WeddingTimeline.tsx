@@ -32,7 +32,7 @@ const program = [
 
 export function WeddingTimeline() {
   return (
-    <section id="timeline" aria-labelledby="timeline-title" className="px-6 py-8 sm:px-8 md:py-12">
+    <section id="timeline" aria-labelledby="timeline-title" className="scroll-mt-14 px-6 py-8 sm:px-8 md:py-12">
       <Reveal y={0}>
       <div
         dir="ltr"

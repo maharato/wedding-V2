@@ -22,7 +22,6 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
   const verseIn = stage(0.4, 1.1, 12);
   const namesIn = stage(0.75, 1.1, 12);
   const detailsIn = stage(1.1, 1.0, 0);
-  const scrollIn = stage(1.1, 1.0, 0);
   const state = entered ? "show" : "hidden";
   const { couple, texts } = wedding;
 
@@ -60,20 +59,18 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
             <p className="font-display text-lg tabular-nums text-[#3E352F] md:text-xl">{dateLabel}</p>
             <p className="mt-0.5 text-xs tabular-nums text-[#6E5F4F]">الساعة {timeLabel}</p>
             <SaveTheDate />
-            <motion.button
+            <button
               type="button"
-              variants={scrollIn}
-              initial="hidden"
-              animate={state}
+              role="button"
               onClick={() => document.getElementById("timeline")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })}
               className="mx-auto mt-6 flex w-fit cursor-pointer flex-col items-center bg-transparent p-0 text-[#6E5F4F] transition-opacity duration-200 hover:opacity-75"
               aria-label="Scroll down to the Wedding Program"
             >
-              <span dir="ltr" className="scroll-indicator-label font-latin text-[10px] uppercase tracking-[0.28em] sm:text-[11px]">
+              <span dir="ltr" className="scroll-indicator-label pl-[0.28em] font-latin text-[10px] uppercase tracking-[0.28em] sm:text-[11px]">
                 SCROLL DOWN
               </span>
-              <span aria-hidden="true" className="scroll-indicator-line mt-2.5 h-10 w-px bg-[linear-gradient(to_bottom,#9E8356_0%,rgba(158,131,86,0.35)_60%,transparent_100%)]" />
-            </motion.button>
+              <span aria-hidden="true" className="scroll-indicator-line mt-2.5 h-10 w-[1px] bg-[linear-gradient(to_bottom,#9E8356_0%,rgba(158,131,86,0.35)_60%,transparent_100%)]" />
+            </button>
           </div>
         </motion.div>
       </div>
