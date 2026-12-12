@@ -56,31 +56,26 @@ export function HeroSection({ entered = true }: { entered?: boolean }) {
         {/* Countdown, date, time, calendar */}
         <motion.div variants={detailsIn} initial="hidden" animate={state} className="mt-0.5 flex w-full flex-col items-center gap-3.5">
           <Countdown />
-          <div>
+          <div className="flex flex-col items-center">
             <p className="font-display text-lg tabular-nums text-[#3E352F] md:text-xl">{dateLabel}</p>
             <p className="mt-0.5 text-xs tabular-nums text-[#6E5F4F]">الساعة {timeLabel}</p>
             <SaveTheDate />
+            <motion.button
+              type="button"
+              variants={scrollIn}
+              initial="hidden"
+              animate={state}
+              onClick={() => document.getElementById("timeline")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" })}
+              className="mx-auto mt-6 flex w-fit cursor-pointer flex-col items-center bg-transparent p-0 text-[#6E5F4F] transition-opacity duration-200 hover:opacity-75"
+              aria-label="Scroll down to the Wedding Program"
+            >
+              <span dir="ltr" className="scroll-indicator-label font-latin text-[10px] uppercase tracking-[0.28em] sm:text-[11px]">
+                SCROLL DOWN
+              </span>
+              <span aria-hidden="true" className="scroll-indicator-line mt-2.5 h-10 w-px bg-[linear-gradient(to_bottom,#9E8356_0%,rgba(158,131,86,0.35)_60%,transparent_100%)]" />
+            </motion.button>
           </div>
         </motion.div>
-
-        {/* Scroll down indicator */}
-        <motion.a
-          href="#details"
-          variants={scrollIn}
-          initial="hidden"
-          animate={state}
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("details")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-          }}
-          className="mt-5 flex w-fit flex-col items-center gap-3 text-[#5C4936] transition-opacity duration-200 hover:opacity-75"
-          aria-label="Scroll down to wedding details"
-        >
-          <span dir="ltr" className="font-latin text-[13px] font-medium tracking-[0.28em] [font-variant-caps:small-caps]">
-            Scroll Down
-          </span>
-          <span aria-hidden="true" className="h-11 w-px bg-gradient-to-b from-[#5C4936]/80 via-[#5C4936]/40 to-transparent" />
-        </motion.a>
       </div>
     </header>
   );

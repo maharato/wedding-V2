@@ -113,6 +113,34 @@ html[data-splash] .bg-fixed-layer img {
 }
 .animate-tap-breath { animation: tapBreath 2.8s ease-in-out infinite; }
 
+/* ───────── Hero scroll indicator ───────── */
+@keyframes scrollLabelPulse {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+.scroll-indicator-label { animation: scrollLabelPulse 2.2s ease-in-out infinite; }
+
+.scroll-indicator-line {
+  position: relative;
+  overflow: hidden;
+}
+.scroll-indicator-line::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -1px;
+  width: 3px;
+  height: 12px;
+  background: linear-gradient(to bottom, transparent, rgba(220, 195, 148, 0.95), transparent);
+  filter: blur(0.5px);
+  animation: scrollDrop 2.2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%   { transform: translateY(0); opacity: 0; }
+  20%  { opacity: 0.9; }
+  100% { transform: translateY(50px); opacity: 0; }
+}
+
 /* ───────── Ambient gold dust ───────── */
 .gold-dust {
   position: fixed;
